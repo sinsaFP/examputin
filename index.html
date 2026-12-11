@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXAMPUTIN — Индивидуальные проекты для 9–11 классов | Каталог и оплата</title>
+  <meta name="description" content="Индивидуальные проекты для 9–11 классов: 52+ готовые темы в наличии и разработка под заказ. В комплекте: проект + речь + презентация + буклет." />
+
+  <!-- Подключение шрифта Montserrat с поддержкой кириллицы -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Подключение Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            limeNeon: '#B5FF16',
+            limeHover: '#C6FF47',
+            darkCanvas: '#060B07',
+            darkSurface: '#0A130C',
+            cardSurface: '#0C160E',
+            mutedText: '#9FB3A8',
+          },
+          boxShadow: {
+            'neon-sm': '0 0 22px rgba(181, 255, 22, 0.16)',
+            'neon-md': '0 0 38px rgba(181, 255, 22, 0.24)',
+            'neon-btn': '0 8px 28px rgba(181, 255, 22, 0.34)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Базовые настройки страницы */
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #060B07;
+      color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    /* Фирменный изумрудно-чёрный фон с неоновыми радиальными свечениями */
+    .ep-background {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(181, 255, 22, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(19, 56, 27, 0.45) 0%, transparent 48%),
+        radial-gradient(circle at 18% 58%, rgba(19, 56, 27, 0.28) 0%, transparent 50%),
+        radial-gradient(circle at 84% 86%, rgba(181, 255, 22, 0.08) 0%, transparent 48%),
+        linear-gradient(170deg, #060B07 0%, #0A130C 52%, #060B07 100%);
+    }
+
+    /* Карточка в стиле EXAMPUTIN */
+    .ep-card {
+      background: #0C160E;
+      border: 1px solid rgba(181, 255, 22, 0.24);
+      border-radius: 20px;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.22s ease,
+                  box-shadow 0.22s ease;
+    }
+
+    .ep-card:hover {
+      border-color: #B5FF16;
+      box-shadow: 0 12px 34px -10px rgba(181, 255, 22, 0.22), inset 0 0 18px rgba(181, 255, 22, 0.04);
+      transform: translateY(-2px);
+    }
+
+    /* Акцентная карточка "Проект на заказ" */
+    .ep-card-featured {
+      background: linear-gradient(180deg, #102214 0%, #0C160E 100%);
+      border: 1.5px solid rgba(181, 255, 22, 0.55);
+      box-shadow: 0 10px 35px -8px rgba(181, 255, 22, 0.16);
+    }
+
+    /* Кислотно-лаймовая кнопка */
+    .ep-btn-lime {
+      background-color: #B5FF16;
+      color: #060B07;
+      font-weight: 800;
+      border-radius: 9999px;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 24px rgba(181, 255, 22, 0.30);
+    }
+
+    .ep-btn-lime:hover {
+      background-color: #C6FF47;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(181, 255, 22, 0.46);
+    }
+
+    .ep-btn-lime:active {
+      transform: translateY(0);
+    }
+
+    /* Вторичная контурная кнопка */
+    .ep-btn-outline {
+      background-color: rgba(181, 255, 22, 0.06);
+      color: #B5FF16;
+      border: 1px solid rgba(181, 255, 22, 0.45);
+      font-weight: 700;
+      border-radius: 9999px;
+      transition: all 0.2s ease;
+    }
+
+    .ep-btn-outline:hover {
+      background-color: rgba(181, 255, 22, 0.14);
+      border-color: #B5FF16;
+    }
+
+    /* Анимация модального окна */
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .animate-modal {
+      animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Кастомный скроллбар */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060B07;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #17331E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B5FF16;
+    }
+  </style>
+</head>
+<body class="ep-background min-h-screen flex flex-col antialiased selection:bg-[#B5FF16] selection:text-[#060B07]">
+
+  <!-- ==================== ШАПКА САЙТА (HEADER) ==================== -->
+  <header class="sticky top-0 z-30 border-b border-[#B5FF16]/20 bg-[#060B07]/90 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+      
+      <!-- Векторный логотип "ep" + название EXAMPUTIN -->
+      <a href="#" class="flex items-center gap-3 group focus:outline-none shrink-0">
+        <svg class="w-10 h-8 sm:w-11 sm:h-9 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 88 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Логотип EP">
+          <!-- Буква e (лаймовая #B5FF16) -->
+          <path d="M41 21C41 14.9249 36.0751 10 30 10H17C10.9249 10 6 14.9249 6 21V39C6 45.0751 10.9249 50 17 50H38V41.5H17.5C15.8431 41.5 14.5 40.1569 14.5 38.5V34.5H41V21ZM14.5 26.5V21.5C14.5 19.8431 15.8431 18.5 17.5 18.5H29.5C31.1569 18.5 32.5 19.8431 32.5 21.5V26.5H14.5Z" fill="#B5FF16"/>
+          <!-- Буква p (белая #FFFFFF) -->
+          <path d="M45 10H67C74.1797 10 80 15.8203 80 23V35C80 42.1797 74.1797 48 67 48H54.5V56L45 63V10ZM54.5 19V39H66.5C68.9853 39 71 36.9853 71 34.5V23.5C71 21.0147 68.9853 19 66.5 19H54.5Z" fill="#FFFFFF"/>
+        </svg>
+
+        <div class="h-5 w-[1.5px] bg-white/20"></div>
+
+        <div class="flex flex-col">
+          <span class="font-black tracking-tight text-white text-base sm:text-lg leading-none">
+            EXAM<span class="text-[#B5FF16]">PUTIN</span>
+          </span>
+          <span class="text-[10px] font-bold tracking-widest text-[#9FB3A8] uppercase mt-0.5 hidden sm:inline">
+            ПРОЕКТЫ • 9–11 КЛАСС
+          </span>
+        </div>
+      </a>
+
+      <!-- Быстрая навигация по разделам (ПК) -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-extrabold uppercase tracking-wider text-[#9FB3A8]">
+        <a href="#catalogSection" class="hover:text-[#B5FF16] transition-colors">Каталог тем</a>
+        <a href="#tariffsSection" class="hover:text-[#B5FF16] transition-colors">На заказ</a>
+        <a href="#includedSection" class="hover:text-[#B5FF16] transition-colors">Состав комплекта</a>
+      </nav>
+
+      <!-- Ссылки на ТГ-канал, менеджера и аккуратная кнопка Админ-панели -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- ТГ-канал @exam_putin -->
+        <a
+          id="headerChannelLink"
+          href="https://t.me/exam_putin"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#0C160E] hover:bg-[#132617] border border-[#B5FF16]/30 hover:border-[#B5FF16] text-white text-xs font-bold transition-all"
+          title="Telegram-канал EXAMPUTIN"
+        >
+          <svg class="w-3.5 h-3.5 text-[#B5FF16] fill-current shrink-0" viewBox="0 0 24 24">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+          <span>Канал</span>
+        </a>
+
+        <!-- Менеджер по проектам @examputin_project -->
+        <a
+          id="headerManagerLink"
+          href="https://t.me/examputin_project"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-[#0C160E] hover:bg-[#132617] border border-[#B5FF16]/40 hover:border-[#B5FF16] text-white text-xs font-bold transition-all"
+          title="Менеджер по проектам в Telegram"
+        >
+          <svg class="w-3.5 h-3.5 text-[#B5FF16] fill-current shrink-0" viewBox="0 0 24 24">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+          <span>Менеджер</span>
+        </a>
+
+        <!-- Аккуратная кнопка входа в Админ-панель -->
+        <button
+          type="button"
+          onclick="openAdminModal()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/5 hover:bg-[#B5FF16]/15 border border-white/15 hover:border-[#B5FF16]/50 text-[#9FB3A8] hover:text-[#B5FF16] text-xs font-bold transition-all cursor-pointer"
+          title="Панель управления ценами и темами"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span class="hidden md:inline">Админ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== ОСНОВНОЙ КОНТЕНТ ==================== -->
+  <main class="flex-grow relative overflow-hidden">
+
+    <!-- Фоновый водяной знак "ep" -->
+    <div class="pointer-events-none select-none absolute inset-x-0 top-4 flex justify-center overflow-hidden opacity-[0.04]" aria-hidden="true">
+      <svg class="w-[640px] sm:w-[880px] max-w-none" viewBox="0 0 88 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M41 21C41 14.9249 36.0751 10 30 10H17C10.9249 10 6 14.9249 6 21V39C6 45.0751 10.9249 50 17 50H38V41.5H17.5C15.8431 41.5 14.5 40.1569 14.5 38.5V34.5H41V21ZM14.5 26.5V21.5C14.5 19.8431 15.8431 18.5 17.5 18.5H29.5C31.1569 18.5 32.5 19.8431 32.5 21.5V26.5H14.5Z" fill="#B5FF16"/>
+        <path d="M45 10H67C74.1797 10 80 15.8203 80 23V35C80 42.1797 74.1797 48 67 48H54.5V56L45 63V10ZM54.5 19V39H66.5C68.9853 39 71 36.9853 71 34.5V23.5C71 21.0147 68.9853 19 66.5 19H54.5Z" fill="#B5FF16"/>
+      </svg>
+    </div>
+
+    <!-- ==================== 1. ПЕРВЫЙ ЭКРАН (HERO) + ГЛАВНЫЕ ТАРИФЫ ==================== -->
+    <section id="tariffsSection" class="relative pt-8 pb-10 sm:pt-12 sm:pb-14">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+        <!-- Главный оффер -->
+        <div class="text-center max-w-4xl mx-auto mb-8 sm:mb-10">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0C160E] border border-[#B5FF16]/35 mb-4 shadow-neon-sm">
+            <span class="w-2 h-2 rounded-full bg-[#B5FF16] animate-pulse"></span>
+            <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#B5FF16]">
+              ПОЛНЫЙ КОМПЛЕКТ ПОД КЛЮЧ • СДАЧА НА ОТЛИЧНО
+            </span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight leading-[1.08] text-white mb-4">
+            ИНДИВИДУАЛЬНЫЙ ПРОЕКТ ДЛЯ <span class="text-[#B5FF16]">9–11 КЛАССОВ</span> — ГОТОВЫЕ РАБОТЫ И НА ЗАКАЗ
+          </h1>
+
+          <p class="text-sm sm:text-base md:text-lg text-[#9FB3A8] font-medium leading-relaxed max-w-2xl mx-auto">
+            Выберите готовую работу из каталога <span id="heroTopicCountLabel" class="text-white font-bold">52+ тем</span> с моментальной выдачей или закажите написание проекта по вашей теме и требованиям школы.
+          </p>
+        </div>
+
+        <!-- ДВЕ ГЛАВНЫЕ КАРТОЧКИ-ТАРИФЫ -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+
+          <!-- ТАРИФ 1: ГОТОВЫЙ ПРОЕКТ ИЗ БАЗЫ -->
+          <article class="ep-card p-6 sm:p-8 flex flex-col justify-between relative">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-2">
+                <div>
+                  <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-[#B5FF16] mb-1">
+                    МГНОВЕННАЯ ВЫДАЧА ПОСЛЕ ОПЛАТЫ
+                  </span>
+                  <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">
+                    ГОТОВЫЙ ПРОЕКТ ИЗ БАЗЫ (<span id="tariffReadyCount">52</span>+ тем)
+                  </h2>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-[#B5FF16]/15 border border-[#B5FF16]/40 text-[11px] font-extrabold uppercase tracking-wider text-[#B5FF16] shrink-0">
+                  В наличии
+                </span>
+              </div>
+
+              <!-- Динамическая цена из админки -->
+              <div class="my-5 pb-5 border-b border-[#B5FF16]/15 flex items-baseline gap-2.5">
+                <span id="tariffReadyPriceDisplay" class="text-4xl sm:text-5xl font-black tracking-tight text-[#B5FF16] leading-none">
+                  790 ₽
+                </span>
+                <span class="text-xs sm:text-sm font-semibold text-[#9FB3A8]">
+                  за полный комплект (4 файла)
+                </span>
+              </div>
+
+              <p class="text-sm text-[#9FB3A8] leading-relaxed mb-5">
+                Полностью оформленный и проверенный индивидуальный проект из нашей базы. Выберите подходящую тему в каталоге ниже и получите весь комплект сразу на Email.
+              </p>
+
+              <!-- Мини-плашка состава -->
+              <div class="p-3.5 rounded-2xl bg-[#070E09] border border-[#B5FF16]/20 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-[#B5FF16]/15 text-[#B5FF16] flex items-center justify-center shrink-0 font-black text-xs">
+                  4в1
+                </span>
+                <div class="text-xs sm:text-[13px] font-bold text-white">
+                  В комплекте: <span class="text-[#B5FF16]">Проект (Word) + Речь + Презентация + Буклет</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Две кнопки: Выбрать в каталоге + Купить готовый проект -->
+            <div class="flex flex-col sm:flex-row gap-3">
+              <a
+                href="#catalogSection"
+                class="ep-btn-outline flex-1 py-3.5 px-5 text-xs sm:text-sm uppercase tracking-wide flex items-center justify-center gap-2 text-center"
+              >
+                <span>Выбрать тему в каталоге</span>
+                <svg class="w-4 h-4 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                </svg>
+              </a>
+
+              <button
+                type="button"
+                onclick="openReadyCheckout(null)"
+                class="ep-btn-lime flex-1 py-3.5 px-5 text-xs sm:text-sm uppercase tracking-wide flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>Купить готовый проект</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- ТАРИФ 2: ПРОЕКТ НА ЗАКАЗ ПОД ВАШУ ТЕМУ -->
+          <article class="ep-card ep-card-featured p-6 sm:p-8 flex flex-col justify-between relative">
+            <div class="absolute -top-3.5 right-6 px-4 py-1 rounded-full bg-[#B5FF16] text-[#060B07] text-[11px] font-black uppercase tracking-wider shadow-neon-sm">
+              ИНДИВИДУАЛЬНО ПОД ВАС
+            </div>
+
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-2">
+                <div>
+                  <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-[#B5FF16] mb-1">
+                    ПО ВСЕМ ПРОСЬБАМ И МЕТОДИЧКЕ ШКОЛЫ
+                  </span>
+                  <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">
+                    ПРОЕКТ НА ЗАКАЗ ПОД ВАШУ ТЕМУ
+                  </h2>
+                </div>
+              </div>
+
+              <!-- Динамическая цена из админки -->
+              <div class="my-5 pb-5 border-b border-[#B5FF16]/25 flex items-baseline gap-2.5">
+                <span id="tariffCustomPriceDisplay" class="text-4xl sm:text-5xl font-black tracking-tight text-[#B5FF16] leading-none">
+                  1 590 ₽
+                </span>
+                <span class="text-xs sm:text-sm font-semibold text-[#9FB3A8]">
+                  под ключ с правками до сдачи
+                </span>
+              </div>
+
+              <p class="text-sm text-white/90 leading-relaxed mb-5">
+                Напишем проект под любую тему, предмет и требования вашей школы. В комплекте: <strong class="text-[#B5FF16]">проект + речь + презентация + буклет</strong>. Бесплатные правки до самой защиты.
+              </p>
+
+              <!-- Мини-плашка гарантии -->
+              <div class="p-3.5 rounded-2xl bg-[#070E09] border border-[#B5FF16]/25 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-[#B5FF16] text-[#060B07] flex items-center justify-center shrink-0 font-black text-xs">
+                  100%
+                </span>
+                <div class="text-xs sm:text-[13px] font-bold text-white">
+                  Учёт всех пожеланий + <span class="text-[#B5FF16]">бесплатные корректировки от руководителя</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Кнопка оформления заказа на индивидуальную тему -->
+            <button
+              type="button"
+              onclick="openCustomCheckout()"
+              id="heroCustomBtn"
+              class="ep-btn-lime w-full py-4 px-6 text-xs sm:text-sm uppercase tracking-wide flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span id="heroCustomBtnLabel">Оформить заказ за 1 590 ₽</span>
+              <svg class="w-5 h-5 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. БЛОК «ЧТО ВХОДИТ В КАЖДЫЙ ПРОЕКТ» (4 КАРТОЧКИ) ==================== -->
+    <section id="includedSection" class="py-8 sm:py-10 border-y border-[#B5FF16]/15 bg-[#08100A]/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#B5FF16]">
+              ПОЛНАЯ КОМПЛЕКТАЦИЯ
+            </span>
+            <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white mt-0.5">
+              ЧТО ВХОДИТ В <span class="text-[#B5FF16]">КАЖДЫЙ ПРОЕКТ</span>
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-[#9FB3A8] font-medium">
+            Вы получаете сразу 4 готовых документа для успешной защиты
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          
+          <!-- 1. Текст проекта -->
+          <div class="ep-card p-5 flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-[#B5FF16]/15 border border-[#B5FF16]/40 text-[#B5FF16] flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-base text-white mb-1">1. Текст проекта</h3>
+              <p class="text-xs text-[#9FB3A8] leading-relaxed">
+                Файл Word с титульным листом, введением, теорией, практической частью и списком литературы по ГОСТ.
+              </p>
+            </div>
+          </div>
+
+          <!-- 2. Речь для защиты -->
+          <div class="ep-card p-5 flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-[#B5FF16]/15 border border-[#B5FF16]/40 text-[#B5FF16] flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-base text-white mb-1">2. Речь для защиты</h3>
+              <p class="text-xs text-[#9FB3A8] leading-relaxed">
+                Готовый структурированный текст выступления на 5–7 минут с привязкой к слайдам презентации.
+              </p>
+            </div>
+          </div>
+
+          <!-- 3. Презентация -->
+          <div class="ep-card p-5 flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-[#B5FF16]/15 border border-[#B5FF16]/40 text-[#B5FF16] flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-base text-white mb-1">3. Презентация</h3>
+              <p class="text-xs text-[#9FB3A8] leading-relaxed">
+                Аккуратные, наглядные слайды PowerPoint с графиками, выводами и тезисами для выступления.
+              </p>
+            </div>
+          </div>
+
+          <!-- 4. Буклет -->
+          <div class="ep-card p-5 flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-[#B5FF16]/15 border border-[#B5FF16]/40 text-[#B5FF16] flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-base text-white mb-1">4. Буклет</h3>
+              <p class="text-xs text-[#9FB3A8] leading-relaxed">
+                Готовый раздаточный материал (продукт проекта) для членов экзаменационной комиссии.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ИНТЕРАКТИВНЫЙ КАТАЛОГ ВСЕХ ГОТОВЫХ ТЕМ ==================== -->
+    <section id="catalogSection" class="py-10 sm:py-14">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+        <!-- Заголовок каталога и счётчик тем -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#B5FF16]">
+              БАЗА ГОТОВЫХ РАБОТ EXAMPUTIN
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white mt-1">
+              КАТАЛОГ ГОТОВЫХ <span class="text-[#B5FF16]">ПРОЕКТОВ</span>
+            </h2>
+          </div>
+
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-[#0C160E] border border-[#B5FF16]/30 self-start md:self-auto">
+            <span class="text-xs font-bold text-[#9FB3A8]">Найдено тем:</span>
+            <span id="catalogCounter" class="text-sm font-black text-[#B5FF16]">52 из 52</span>
+          </div>
+        </div>
+
+        <!-- Панель поиска и фильтров по категориям -->
+        <div class="ep-card p-4 sm:p-5 mb-7 space-y-4">
+          <!-- Поле поиска -->
+          <div class="relative">
+            <div class="pointer-events-none absolute inset-y-0 left-0 pl-4 flex items-center text-[#9FB3A8]">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path stroke-linecap="round" d="m21 21-4.35-4.35"></path>
+              </svg>
+            </div>
+            <input
+              type="text"
+              id="catalogSearchInput"
+              oninput="renderCatalog()"
+              placeholder="Поиск по названию темы или номеру (например: сон, физика, футбол, #14)..."
+              class="w-full pl-12 pr-10 py-3.5 rounded-xl bg-[#060B07] border border-[#B5FF16]/30 focus:border-[#B5FF16] focus:outline-none text-white placeholder-[#9FB3A8]/60 text-sm font-medium transition-colors"
+            />
+            <button
+              type="button"
+              id="clearSearchBtn"
+              onclick="clearCatalogSearch()"
+              class="hidden absolute inset-y-0 right-0 pr-3.5 items-center text-[#9FB3A8] hover:text-[#B5FF16] cursor-pointer"
+              title="Очистить поиск"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Кнопки фильтрации по предметам -->
+          <div id="categoryFilterBar" class="flex flex-wrap gap-2">
+            <!-- Кнопки категорий рендерятся динамически через JS -->
+          </div>
+        </div>
+
+        <!-- Сетка карточек тем (3 колонки на десктопе, 2 на планшете, 1 на мобильном) -->
+        <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <!-- Карточки рендерятся динамически из state.topics -->
+        </div>
+
+        <!-- Состояние «Ничего не найдено» с предложением заказать индивидуально -->
+        <div id="catalogEmptyState" class="hidden ep-card p-8 sm:p-10 text-center max-w-xl mx-auto my-6">
+          <div class="w-12 h-12 rounded-2xl bg-[#B5FF16]/15 text-[#B5FF16] flex items-center justify-center mx-auto mb-3 font-black text-xl">
+            ?
+          </div>
+          <h3 class="text-lg sm:text-xl font-black uppercase text-white mb-2">
+            Точной темы в готовой базе не найдено
+          </h3>
+          <p class="text-xs sm:text-sm text-[#9FB3A8] leading-relaxed mb-5">
+            Мы напишем индивидуальный проект строго по вашей теме, предмету и требованиям вашей школы с полным комплектом (проект + речь + презентация + буклет).
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3 justify-center">
+            <button
+              type="button"
+              onclick="resetCatalogFilters()"
+              class="ep-btn-outline py-3 px-5 text-xs uppercase tracking-wide cursor-pointer"
+            >
+              Сбросить фильтры
+            </button>
+            <button
+              type="button"
+              onclick="openCustomCheckoutFromSearch()"
+              class="ep-btn-lime py-3 px-5 text-xs uppercase tracking-wide cursor-pointer"
+            >
+              Заказать свою тему
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 4. КАК ПРОХОДИТ ПОКУПКА И ПОЛУЧЕНИЕ ==================== -->
+    <section class="py-8 sm:py-12 border-t border-[#B5FF16]/15 bg-[#08100A]/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <h2 class="text-lg sm:text-xl font-black uppercase tracking-tight text-white">
+            КАК ПРОХОДИТ <span class="text-[#B5FF16]">ОПЛАТА И ПОЛУЧЕНИЕ</span>
+          </h2>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#9FB3A8]">
+            Самостоятельное оформление без ожидания ответа
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="ep-card p-5 flex items-start gap-4">
+            <div class="w-9 h-9 rounded-xl bg-[#B5FF16] text-[#060B07] font-black text-base flex items-center justify-center shrink-0 shadow-neon-sm">
+              1
+            </div>
+            <div>
+              <h3 class="font-extrabold text-sm sm:text-base text-white mb-1">Выбор темы и ввод Email</h3>
+              <p class="text-xs sm:text-sm text-[#9FB3A8] leading-relaxed">
+                Выберите готовую тему в каталоге или оформите индивидуальный заказ, указав ваш Email для получения файлов.
+              </p>
+            </div>
+          </div>
+
+          <div class="ep-card p-5 flex items-start gap-4">
+            <div class="w-9 h-9 rounded-xl bg-[#B5FF16] text-[#060B07] font-black text-base flex items-center justify-center shrink-0 shadow-neon-sm">
+              2
+            </div>
+            <div>
+              <h3 class="font-extrabold text-sm sm:text-base text-white mb-1">Оплата через Platega.io</h3>
+              <p class="text-xs sm:text-sm text-[#9FB3A8] leading-relaxed">
+                Безопасная онлайн-оплата картой РФ или через СБП с автоматическим формированием электронного чека.
+              </p>
+            </div>
+          </div>
+
+          <div class="ep-card p-5 flex items-start gap-4">
+            <div class="w-9 h-9 rounded-xl bg-[#B5FF16] text-[#060B07] font-black text-base flex items-center justify-center shrink-0 shadow-neon-sm">
+              3
+            </div>
+            <div>
+              <h3 class="font-extrabold text-sm sm:text-base text-white mb-1">Получение 4 файлов</h3>
+              <p class="text-xs sm:text-sm text-[#9FB3A8] leading-relaxed">
+                Проект (Word), речь, презентация и буклет отправляются на вашу почту и при необходимости дублируются в Telegram.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== ФУТЕР (FOOTER) ==================== -->
+  <footer class="border-t border-[#B5FF16]/15 bg-[#040805] py-8 sm:py-10 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        
+        <!-- Логотип, контакты и дисклеймер -->
+        <div class="max-w-lg space-y-2.5">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-8 h-6 shrink-0" viewBox="0 0 88 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M41 21C41 14.9249 36.0751 10 30 10H17C10.9249 10 6 14.9249 6 21V39C6 45.0751 10.9249 50 17 50H38V41.5H17.5C15.8431 41.5 14.5 40.1569 14.5 38.5V34.5H41V21ZM14.5 26.5V21.5C14.5 19.8431 15.8431 18.5 17.5 18.5H29.5C31.1569 18.5 32.5 19.8431 32.5 21.5V26.5H14.5Z" fill="#B5FF16"/>
+              <path d="M45 10H67C74.1797 10 80 15.8203 80 23V35C80 42.1797 74.1797 48 67 48H54.5V56L45 63V10ZM54.5 19V39H66.5C68.9853 39 71 36.9853 71 34.5V23.5C71 21.0147 68.9853 19 66.5 19H54.5Z" fill="#FFFFFF"/>
+            </svg>
+            <span class="font-black tracking-tight text-white text-base">
+              EXAM<span class="text-[#B5FF16]">PUTIN</span>
+            </span>
+          </div>
+
+          <p class="text-xs text-[#9FB3A8] leading-relaxed">
+            Информационно-консультационные услуги по подготовке, структурированию и оформлению индивидуальных учебных проектов для учащихся 9–11 классов.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-bold pt-1">
+            <a id="footerChannelLink" href="https://t.me/exam_putin" target="_blank" rel="noopener noreferrer" class="text-[#B5FF16] hover:underline">
+              Telegram-канал: @exam_putin
+            </a>
+            <a id="footerManagerLink" href="https://t.me/examputin_project" target="_blank" rel="noopener noreferrer" class="text-white hover:text-[#B5FF16] transition-colors">
+              Менеджер: @examputin_project
+            </a>
+          </div>
+        </div>
+
+        <!-- Обязательные правовые документы + вход в Админ-панель -->
+        <div class="flex flex-col items-start md:items-end gap-2.5 text-xs font-semibold">
+          <a
+            href="https://telegra.ph/Politika-konfidencialnosti-08-01-83"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#9FB3A8] hover:text-[#B5FF16] underline underline-offset-4 transition-colors"
+          >
+            Политика конфиденциальности
+          </a>
+          <a
+            href="https://telegra.ph/Polzovatelskoe-soglashenie-08-01-39"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#9FB3A8] hover:text-[#B5FF16] underline underline-offset-4 transition-colors"
+          >
+            Пользовательское соглашение
+          </a>
+
+          <div class="flex items-center gap-3 pt-1">
+            <span class="text-[11px] text-white/40">© 2026 EXAMPUTIN</span>
+            <button
+              type="button"
+              onclick="openAdminModal()"
+              class="text-[11px] font-bold text-[#9FB3A8]/70 hover:text-[#B5FF16] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-[#B5FF16]/10 border border-white/10 transition-colors cursor-pointer"
+            >
+              Админ
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО ПОКУПКИ И ОПЛАТЫ (CHECKOUT) ==================== -->
+  <div
+    id="checkoutModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checkoutModalTitle"
+  >
+    <div class="fixed inset-0" onclick="closeCheckoutModal()"></div>
+
+    <div class="relative z-10 w-full max-w-lg ep-card border-[#B5FF16]/60 bg-[#08120B] p-6 sm:p-7 shadow-neon-md animate-modal my-auto">
+      
+      <!-- Шапка окна оплаты -->
+      <div class="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-[#B5FF16]/15">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#B5FF16]">
+            EXAMPUTIN • ОФОРМЛЕНИЕ И ОПЛАТА
+          </span>
+          <h3 id="checkoutModalTitle" class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white mt-0.5">
+            Оплата проекта
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeCheckoutModal()"
+          class="w-9 h-9 rounded-full bg-white/5 hover:bg-[#B5FF16] text-white hover:text-[#060B07] flex items-center justify-center transition-colors cursor-pointer"
+          aria-label="Закрыть окно"
+        >
+          <svg class="w-5 h-5 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- ФОРМА ОФОРМЛЕНИЯ -->
+      <form id="checkoutForm" onsubmit="handleCheckoutSubmit(event)" novalidate class="space-y-4">
+        
+        <!-- Карточка выбранного товара -->
+        <div class="p-4 rounded-2xl bg-[#050A07] border border-[#B5FF16]/35 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span id="checkoutOrderTypeBadge" class="px-2.5 py-0.5 rounded-full bg-[#B5FF16]/15 text-[#B5FF16] text-[10px] font-extrabold uppercase tracking-wider">
+              Готовый проект
+            </span>
+            <span id="checkoutPriceBadge" class="text-xl sm:text-2xl font-black text-[#B5FF16]">
+              790 ₽
+            </span>
+          </div>
+
+          <div id="checkoutProductTitle" class="text-sm sm:text-base font-extrabold text-white leading-snug">
+            #01. Big Data технологии, применение и анализ данных видеоигр
+          </div>
+
+          <div class="pt-2 border-t border-white/10 flex items-center gap-2 text-xs text-[#9FB3A8] font-semibold">
+            <svg class="w-4 h-4 text-[#B5FF16] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+            </svg>
+            <span>Комплект: <strong class="text-white">Проект (Word) + Речь + Презентация + Буклет</strong></span>
+          </div>
+        </div>
+
+        <!-- Выбор темы из списка (если нажали «Купить готовый проект» без выбора конкретной карточки) -->
+        <div id="checkoutTopicSelectWrapper" class="hidden">
+          <label for="checkoutTopicSelect" class="block text-xs font-bold uppercase tracking-wider text-white mb-1.5">
+            Выберите тему из готовой базы <span class="text-[#B5FF16]">*</span>
+          </label>
+          <select
+            id="checkoutTopicSelect"
+            onchange="onCheckoutTopicSelectChange(this.value)"
+            class="w-full px-3.5 py-3 rounded-xl bg-[#050A07] border border-[#B5FF16]/35 focus:border-[#B5FF16] focus:outline-none text-white text-xs sm:text-sm font-medium"
+          ></select>
+        </div>
+
+        <!-- Обязательное поле темы для «Проект на заказ» -->
+        <div id="checkoutCustomTopicWrapper" class="hidden">
+          <label for="checkoutCustomTopicInput" class="block text-xs font-bold uppercase tracking-wider text-white mb-1.5">
+            Введите тему и предмет вашего проекта <span class="text-[#B5FF16]">*</span>
+          </label>
+          <textarea
+            id="checkoutCustomTopicInput"
+            rows="2"
+            placeholder="Например: Предмет — Обществознание. Тема: Влияние рекламы на потребительский выбор подростков (10 класс)"
+            class="w-full px-4 py-3 rounded-xl bg-[#050A07] border border-[#B5FF16]/35 focus:border-[#B5FF16] focus:outline-none text-white placeholder-white/30 text-sm font-medium transition-colors"
+          ></textarea>
+          <p id="customTopicError" class="hidden text-xs font-semibold text-red-400 mt-1">
+            Пожалуйста, укажите тему и предмет для индивидуальной разработки
+          </p>
+        </div>
+
+        <!-- Обязательное поле: Email -->
+        <div>
+          <label for="customerEmail" class="block text-xs font-bold uppercase tracking-wider text-white mb-1.5">
+            Ваш Email для получения материалов и чека <span class="text-[#B5FF16]">*</span>
+          </label>
+          <input
+            type="email"
+            id="customerEmail"
+            required
+            placeholder="example@mail.ru"
+            class="w-full px-4 py-3.5 rounded-xl bg-[#050A07] border border-[#B5FF16]/35 focus:border-[#B5FF16] focus:outline-none text-white placeholder-white/30 text-sm font-medium transition-colors"
+          />
+          <p id="emailError" class="hidden text-xs font-semibold text-red-400 mt-1.5">
+            Введите корректный адрес электронной почты (например, ivan@mail.ru)
+          </p>
+        </div>
+
+        <!-- Необязательное поле: Telegram @username -->
+        <div>
+          <label for="customerTelegram" class="block text-xs font-bold uppercase tracking-wider text-[#9FB3A8] mb-1.5">
+            Telegram @username <span class="text-white/40 font-normal">(необязательно — для связи по проекту)</span>
+          </label>
+          <input
+            type="text"
+            id="customerTelegram"
+            placeholder="@username"
+            class="w-full px-4 py-3 rounded-xl bg-[#050A07] border border-[#B5FF16]/25 focus:border-[#B5FF16] focus:outline-none text-white placeholder-white/30 text-sm font-medium transition-colors"
+          />
+        </div>
+
+        <!-- Обязательный чекбокс согласия -->
+        <div class="pt-1">
+          <label class="flex items-start gap-3 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              id="legalConsent"
+              class="mt-0.5 w-4 h-4 rounded accent-[#B5FF16] bg-[#050A07] border-[#B5FF16]/40 cursor-pointer shrink-0"
+            />
+            <span class="text-xs text-[#9FB3A8] leading-relaxed">
+              Я принимаю условия
+              <a
+                href="https://telegra.ph/Polzovatelskoe-soglashenie-08-01-39"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-white hover:text-[#B5FF16] underline underline-offset-2 font-semibold"
+              >Пользовательского соглашения</a>
+              и согласен с
+              <a
+                href="https://telegra.ph/Politika-konfidencialnosti-08-01-83"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-white hover:text-[#B5FF16] underline underline-offset-2 font-semibold"
+              >Политикой конфиденциальности</a>
+            </span>
+          </label>
+          <p id="consentError" class="hidden text-xs font-semibold text-red-400 mt-1.5">
+            Подтвердите согласие с пользовательским соглашением и политикой конфиденциальности
+          </p>
+        </div>
+
+        <!-- Кнопка оплаты -->
+        <div class="pt-2">
+          <button
+            type="submit"
+            class="ep-btn-lime w-full py-4 px-6 text-sm sm:text-base uppercase tracking-wide flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span id="checkoutSubmitBtnLabel">Оплатить 790 ₽</span>
+            <svg class="w-5 h-5 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+        </div>
+      </form>
+
+      <!-- УВЕДОМЛЕНИЕ-ЗАГЛУШКА PLATEGA.IO (Для модерации) -->
+      <div id="plategaStubView" class="hidden space-y-5">
+        <div class="p-4 sm:p-5 rounded-2xl bg-[#0E2113] border border-[#B5FF16]/55">
+          <div class="flex items-start gap-3.5">
+            <div class="w-9 h-9 rounded-full bg-[#B5FF16]/15 border border-[#B5FF16] text-[#B5FF16] flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-5 h-5 stroke-[2.2]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-extrabold text-sm sm:text-base text-white mb-1.5">
+                Онлайн-оплата временно недоступна
+              </h4>
+              <p id="stubMessageText" class="text-xs sm:text-sm text-[#9FB3A8] leading-relaxed">
+                Онлайн-оплата временно недоступна — идёт подключение платёжного шлюза <strong class="text-white">Platega.io</strong>. Ваш заказ <strong id="stubInlineOrderId" class="text-[#B5FF16]">№EP-0000</strong> на сумму <strong id="stubInlineAmount" class="text-white">790 ₽</strong> сформирован.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Детали сформированного заказа -->
+        <div class="p-4 rounded-2xl bg-[#050A07] border border-white/10 space-y-2 text-xs sm:text-sm">
+          <div class="flex justify-between gap-2">
+            <span class="text-[#9FB3A8]">Номер заказа:</span>
+            <span id="stubOrderId" class="font-black text-[#B5FF16]">#EP-0000</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-[#9FB3A8]">Товар / тема:</span>
+            <span id="stubProductTitle" class="font-bold text-white text-right max-w-[240px]">—</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-[#9FB3A8]">Комплектация:</span>
+            <span class="font-semibold text-white text-right">Проект + Речь + Презентация + Буклет</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-[#9FB3A8]">Сумма:</span>
+            <span id="stubAmount" class="font-black text-[#B5FF16]">790 ₽</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-[#9FB3A8]">Email для доставки:</span>
+            <span id="stubEmail" class="font-semibold text-white truncate max-w-[210px]">—</span>
+          </div>
+        </div>
+
+        <!-- Кнопки: Скопировать данные заказа + Связаться с менеджером -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button
+            type="button"
+            onclick="copyOrderSummary()"
+            class="flex-1 py-3.5 px-4 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-xs uppercase tracking-wide flex items-center justify-center gap-2 transition-all cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-[#B5FF16]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copyBtnText">Скопировать данные заказа</span>
+          </button>
+
+          <a
+            id="stubManagerBtn"
+            href="https://t.me/examputin_project"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 ep-btn-lime py-3.5 px-4 text-xs uppercase tracking-wide flex items-center justify-center gap-2 text-center"
+          >
+            <span>Менеджер @examputin_project</span>
+          </a>
+        </div>
+
+        <div class="text-center pt-1">
+          <button
+            type="button"
+            onclick="resetCheckoutToForm()"
+            class="text-xs font-semibold text-[#9FB3A8] hover:text-white underline underline-offset-4 cursor-pointer"
+          >
+            ← Вернуться к редактированию заказа
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== ВСТРОЕННАЯ АДМИН-ПАНЕЛЬ (ЗАЩИЩЁННАЯ ПАРОЛЕМ) ==================== -->
+  <div
+    id="adminModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="fixed inset-0" onclick="closeAdminModal()"></div>
+
+    <div class="relative z-10 w-full max-w-4xl ep-card border-[#B5FF16]/50 bg-[#08120B] p-5 sm:p-7 shadow-neon-md animate-modal my-auto max-h-[92vh] flex flex-col">
+      
+      <!-- Шапка админ-панели -->
+      <div class="flex items-center justify-between gap-4 pb-4 mb-4 border-b border-[#B5FF16]/15 shrink-0">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#B5FF16]">
+            EXAMPUTIN • УПРАВЛЕНИЕ ВИТРИНОЙ
+          </span>
+          <h3 class="text-lg sm:text-2xl font-black uppercase tracking-tight text-white">
+            Админ-панель
+          </h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="adminLogoutBtn"
+            onclick="logoutAdmin()"
+            class="hidden px-3 py-1.5 rounded-full bg-white/5 hover:bg-red-500/20 text-xs font-bold text-[#9FB3A8] hover:text-red-300 transition-colors cursor-pointer"
+          >
+            Выйти
+          </button>
+          <button
+            type="button"
+            onclick="closeAdminModal()"
+            class="w-9 h-9 rounded-full bg-white/5 hover:bg-[#B5FF16] text-white hover:text-[#060B07] flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <svg class="w-5 h-5 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ЭКРАН АВТОРИЗАЦИИ В АДМИНКУ -->
+      <form id="adminLoginView" onsubmit="handleAdminLogin(event)" class="max-w-sm mx-auto w-full py-6 space-y-4">
+        <div class="text-center">
+          <div class="w-12 h-12 rounded-2xl bg-[#B5FF16]/15 border border-[#B5FF16]/40 text-[#B5FF16] flex items-center justify-center mx-auto mb-3">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <h4 class="text-base font-extrabold text-white">Вход для администратора</h4>
+          <p class="text-xs text-[#9FB3A8] mt-1">Введите пароль для изменения цен и управления каталогом</p>
+        </div>
+
+        <div>
+          <input
+            type="password"
+            id="adminPasswordInput"
+            placeholder="Введите пароль"
+            class="w-full px-4 py-3.5 rounded-xl bg-[#050A07] border border-[#B5FF16]/35 focus:border-[#B5FF16] focus:outline-none text-white text-center font-bold tracking-widest"
+          />
+          <p id="adminLoginError" class="hidden text-xs font-semibold text-red-400 text-center mt-2">
+            Неверный пароль. Попробуйте ещё раз.
+          </p>
+        </div>
+
+        <button type="submit" class="ep-btn-lime w-full py-3.5 px-6 text-sm uppercase tracking-wide cursor-pointer">
+          Войти в панель
+        </button>
+      </form>
+
+      <!-- РАБОЧАЯ ОБЛАСТЬ АДМИН-ПАНЕЛИ -->
+      <div id="adminDashboardView" class="hidden flex-col overflow-hidden flex-grow">
+        
+        <!-- Вкладки навигации админки -->
+        <div class="flex flex-wrap gap-2 pb-4 mb-4 border-b border-white/10 shrink-0">
+          <button
+            type="button"
+            onclick="switchAdminTab('settings')"
+            id="adminTabBtn-settings"
+            class="px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-[#B5FF16] text-[#060B07] cursor-pointer"
+          >
+            1. Цены и настройки
+          </button>
+          <button
+            type="button"
+            onclick="switchAdminTab('topics')"
+            id="adminTabBtn-topics"
+            class="px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-white/5 text-[#9FB3A8] hover:text-white cursor-pointer"
+          >
+            2. Темы каталога (<span id="adminTopicsTabCount">52</span>)
+          </button>
+          <button
+            type="button"
+            onclick="switchAdminTab('publish')"
+            id="adminTabBtn-publish"
+            class="px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-white/5 text-[#9FB3A8] hover:text-white cursor-pointer"
+          >
+            3. Публикация (GitHub)
+          </button>
+        </div>
+
+        <!-- Уведомление об успешном действии в админке -->
+        <div id="adminToast" class="hidden mb-4 px-4 py-2.5 rounded-xl bg-[#B5FF16]/15 border border-[#B5FF16] text-[#B5FF16] text-xs font-bold shrink-0">
+          Изменения сохранены и применены на сайте!
+        </div>
+
+        <!-- ВКЛАДКА 1: ЦЕНЫ И НАСТРОЙКИ -->
+        <div id="adminTab-settings" class="overflow-y-auto pr-1 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-[#9FB3A8] mb-1.5">
+                Базовая цена готового проекта (₽)
+              </label>
+              <input
+                type="number"
+                id="adminReadyPriceInput"
+                min="1"
+                class="w-full px-4 py-3 rounded-xl bg-[#050A07] border border-[#B5FF16]/35 text-white font-black text-base"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-[#9FB3A8] mb-1.5">
+                Цена проекта на заказ (₽)
+              </label>
+              <input
+                type="number"
+                id="adminCustomPriceInput"
+                min="1"
+                class="w-full px-4 py-3 rounded-xl bg-[#050A07] border border-[#B5FF16]/35 text-white font-black text-base"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-[#9FB3A8] mb-1.5">
+                Ссылка на Telegram-канал
+              </label>
+              <input
+                type="url"
+                id="adminChannelUrlInput"
+                class="w-full px-4 py-3 rounded-xl bg-[#050A07] border border-[#B5FF16]/25 text-white text-sm"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-[#9FB3A8] mb-1.5">
+                Ссылка на менеджера по проектам
+              </label>
+              <input
+                type="url"
+                id="adminManagerUrlInput"
+                class="w-full px-4 py-3 rounded-xl bg-[#050A07] border border-[#B5FF16]/25 text-white text-sm"
+              />
+            </div>
+          </div>
+
+          <!-- Настройка режима работы Platega.io -->
+          <div class="p-4 rounded-2xl bg-[#050A07] border border-[#B5FF16]/25 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-extrabold text-white">Режим платёжного шлюза Platega.io</h4>
+                <p class="text-xs text-[#9FB3A8]">Для прохождения модерации используйте «Режим заглушки»</p>
+              </div>
+              <select
+                id="adminPaymentModeSelect"
+                onchange="togglePlategaApiFields()"
+                class="px-3.5 py-2.5 rounded-xl bg-[#0C160E] border border-[#B5FF16]/40 text-white text-xs font-bold"
+              >
+                <option value="stub">Заглушка (для модерации)</option>
+                <option value="live">Боевой API Platega.io</option>
+              </select>
+            </div>
+
+            <div id="plategaCredentialsFields" class="hidden grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-white/10">
+              <div>
+                <label class="block text-[11px] font-bold uppercase text-[#9FB3A8] mb-1">X-MerchantId</label>
+                <input
+                  type="text"
+                  id="adminMerchantIdInput"
+                  placeholder="Ваш Merchant ID из Platega"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#0C160E] border border-white/15 text-white text-xs"
+                />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase text-[#9FB3A8] mb-1">X-Secret</label>
+                <input
+                  type="text"
+                  id="adminSecretKeyInput"
+                  placeholder="Ваш Secret Key из Platega"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#0C160E] border border-white/15 text-white text-xs"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Смена пароля администратора -->
+          <div class="p-4 rounded-2xl bg-[#050A07] border border-white/10 flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
+            <div class="flex-grow">
+              <label class="block text-xs font-bold uppercase text-[#9FB3A8] mb-1">
+                Новый пароль от админ-панели (оставьте пустым, если не меняете)
+              </label>
+              <input
+                type="text"
+                id="adminNewPasswordInput"
+                placeholder="Новый пароль"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#0C160E] border border-white/15 text-white text-sm"
+              />
+            </div>
+            <button
+              type="button"
+              onclick="saveAdminSettings()"
+              class="ep-btn-lime py-3 px-6 text-xs uppercase tracking-wide cursor-pointer shrink-0"
+            >
+              Сохранить настройки
+            </button>
+          </div>
+        </div>
+
+        <!-- ВКЛАДКА 2: УПРАВЛЕНИЕ ТЕМАМИ КАТАЛОГА -->
+        <div id="adminTab-topics" class="hidden overflow-y-auto pr-1 space-y-5">
+          
+          <!-- Добавление 1 новой темы -->
+          <div class="p-4 rounded-2xl bg-[#050A07] border border-[#B5FF16]/30 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#B5FF16]">
+              + Добавить новую тему в каталог
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <input
+                type="text"
+                id="newTopicTitleInput"
+                placeholder="Название новой темы проекта..."
+                class="sm:col-span-6 px-3.5 py-2.5 rounded-xl bg-[#0C160E] border border-white/15 text-white text-xs sm:text-sm"
+              />
+              <select
+                id="newTopicCategorySelect"
+                class="sm:col-span-4 px-3 py-2.5 rounded-xl bg-[#0C160E] border border-white/15 text-white text-xs font-semibold"
+              >
+                <option value="Физика">Физика</option>
+                <option value="Математика">Математика</option>
+                <option value="Биология и ЗОЖ">Биология и ЗОЖ</option>
+                <option value="Обществознание и право">Обществознание и право</option>
+                <option value="Информатика и экономика">Информатика и экономика</option>
+                <option value="Гуманитарные науки и история">Гуманитарные науки и история</option>
+              </select>
+              <input
+                type="number"
+                id="newTopicCustomPriceInput"
+                placeholder="Цена ₽ (опц.)"
+                class="sm:col-span-2 px-3 py-2.5 rounded-xl bg-[#0C160E] border border-white/15 text-white text-xs"
+              />
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                onclick="toggleBulkAddBox()"
+                class="text-xs font-bold text-[#9FB3A8] hover:text-[#B5FF16] underline underline-offset-4 cursor-pointer"
+              >
+                Массовое добавление списком (по 1 теме на строку)
+              </button>
+              <button
+                type="button"
+                onclick="addSingleTopic()"
+                class="ep-btn-lime py-2.5 px-5 text-xs uppercase tracking-wide cursor-pointer"
+              >
+                Добавить тему
+              </button>
+            </div>
+
+            <!-- Скрытый блок массового добавления -->
+            <div id="bulkAddBox" class="hidden pt-3 border-t border-white/10 space-y-2.5">
+              <textarea
+                id="bulkTopicsTextarea"
+                rows="4"
+                placeholder="Вставьте список тем (каждая тема с новой строки)..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#0C160E] border border-[#B5FF16]/30 text-white text-xs"
+              ></textarea>
+              <div class="flex items-center justify-between gap-2">
+                <select
+                  id="bulkTopicCategorySelect"
+                  class="px-3 py-2 rounded-xl bg-[#0C160E] border border-white/15 text-white text-xs font-semibold"
+                >
+                  <option value="Обществознание и право">Категория: Обществознание и право</option>
+                  <option value="Физика">Категория: Физика</option>
+                  <option value="Математика">Категория: Математика</option>
+                  <option value="Биология и ЗОЖ">Категория: Биология и ЗОЖ</option>
+                  <option value="Информатика и экономика">Категория: Информатика и экономика</option>
+                  <option value="Гуманитарные науки и история">Категория: Гуманитарные науки и история</option>
+                </select>
+                <button
+                  type="button"
+                  onclick="addBulkTopics()"
+                  class="ep-btn-lime py-2 px-4 text-xs uppercase cursor-pointer"
+                >
+                  Добавить списком
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Поиск внутри списка тем в админке -->
+          <div class="flex items-center justify-between gap-3">
+            <input
+              type="text"
+              id="adminTopicSearchInput"
+              oninput="renderAdminTopicsList()"
+              placeholder="Быстрый поиск темы для редактирования или удаления..."
+              class="w-full px-4 py-2.5 rounded-xl bg-[#050A07] border border-white/15 focus:border-[#B5FF16] focus:outline-none text-white text-xs sm:text-sm"
+            />
+            <button
+              type="button"
+              onclick="resetDefaultTopics()"
+              class="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-[#9FB3A8] hover:text-white text-xs font-bold shrink-0 cursor-pointer"
+              title="Вернуть исходные 52 темы"
+            >
+              Сбросить к 52
+            </button>
+          </div>
+
+          <!-- Список тем с инлайн-редактированием -->
+          <div id="adminTopicsList" class="space-y-2.5">
+            <!-- Рендерится через JS -->
+          </div>
+        </div>
+
+        <!-- ВКЛАДКА 3: ПУБЛИКАЦИЯ (ЭКСПОРТ ГОТОВОГО INDEX.HTML ДЛЯ GITHUB) -->
+        <div id="adminTab-publish" class="hidden overflow-y-auto pr-1 space-y-5">
+          <div class="p-5 rounded-2xl bg-[#050A07] border border-[#B5FF16]/40 space-y-3">
+            <h4 class="text-base font-black uppercase text-white">
+              Экспорт обновлённого сайта для <span class="text-[#B5FF16]">GitHub Pages</span>
+            </h4>
+            <p class="text-xs sm:text-sm text-[#9FB3A8] leading-relaxed">
+              Поскольку сайт работает как автономный HTML-файл без серверной базы данных, изменения в админ-панели сначала сохраняются в браузере (<code class="text-white">localStorage</code>).
+            </p>
+            <p class="text-xs sm:text-sm text-[#9FB3A8] leading-relaxed">
+              Чтобы <strong class="text-white">все ваши клиенты</strong> увидели новые цены, ссылки или добавленные темы, нажмите кнопку ниже — скачается готовый файл <code class="text-[#B5FF16]">index.html</code> со всеми актуальными данными внутри. Просто замените им старый файл в вашем репозитории GitHub.
+            </p>
+            <div class="pt-2">
+              <button
+                type="button"
+                onclick="downloadUpdatedHtml()"
+                class="ep-btn-lime py-3.5 px-6 text-xs sm:text-sm uppercase tracking-wide inline-flex items-center gap-2 cursor-pointer"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                </svg>
+                <span>Скачать обновлённый index.html</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== СКРИПТ С ДАННЫМИ 52 ТЕМ, КАТАЛОГОМ, ОПЛАТОЙ И АДМИНКОЙ ==================== -->
+  <script id="examputin-state-script">
+    /**
+     * НАЧАЛЬНАЯ КОНФИГУРАЦИЯ И ВСЕ 52 ГОТОВЫЕ ТЕМЫ
+     * При экспорте из Админ-панели этот блок автоматически обновляется актуальными данными.
+     */
+    const DEFAULT_STATE = {
+      adminPassword: '2026',
+      readyPrice: 790,
+      customPrice: 1590,
+      channelUrl: 'https://t.me/exam_putin',
+      managerUrl: 'https://t.me/examputin_project',
+      paymentMode: 'stub', // 'stub' | 'live'
+      plategaMerchantId: '',
+      plategaSecretKey: '',
+      topics: [
+        { id: 1, title: 'Big Data технологии, применение и анализ данных видеоигр', category: 'Информатика и экономика', customPrice: null },
+        { id: 2, title: 'Арифметическая прогрессия в жизни человека', category: 'Математика', customPrice: null },
+        { id: 3, title: 'Биогеографические провинции и экологические...', category: 'Биология и ЗОЖ', customPrice: null },
+        { id: 4, title: 'Влияние англицизмов на речь современных подростков', category: 'Гуманитарные науки и история', customPrice: null },
+        { id: 5, title: 'Влияние гаджетов, экранов и энергетиков/напитков на здоровье подростков', category: 'Биология и ЗОЖ', customPrice: null },
+        { id: 6, title: 'Влияние качества воды на прорастание семян', category: 'Биология и ЗОЖ', customPrice: null },
+        { id: 7, title: 'Влияние музыки на эмоциональное состояние человека', category: 'Гуманитарные науки и история', customPrice: null },
+        { id: 8, title: 'Влияние сна на самочувствие у подростков', category: 'Биология и ЗОЖ', customPrice: null },
+        { id: 9, title: 'ВЛИЯНИЕ СОЦИАЛЬНЫХ СЕТЕЙ НА ЖИЗНЬ ПОДРОСТКОВ', category: 'Обществознание и право', customPrice: null },
+        { id: 10, title: 'Влияние физической культуры и спорта на здоровье обучающихся', category: 'Биология и ЗОЖ', customPrice: null },
+        { id: 11, title: 'ДНК - молекула жизни и носитель генетической информации', category: 'Биология и ЗОЖ', customPrice: null },
+        { id: 12, title: 'Землетрясения физика подземных толчков и их последствия', category: 'Физика', customPrice: null },
+        { id: 13, title: 'Изучение английского языка с помощью телефона и сети Интернет', category: 'Гуманитарные науки и история', customPrice: null },
+        { id: 14, title: 'Инерционный демпфер для защиты смартфона при падении', category: 'Физика', customPrice: null },
+        { id: 15, title: 'Как архитектура влияет на эмоциональное состояние людей', category: 'Гуманитарные науки и история', customPrice: null },
+        { id: 16, title: 'Как реклама заставляет людей тратить деньги на ненужные им товары', category: 'Информатика и экономика', customPrice: null },
+        { id: 17, title: 'Качество сна, режим дня и их влияние на успеваемость и самочувствие', category: 'Биология и ЗОЖ', customPrice: null },
+        { id: 18, title: 'Мифы о правильном питании', category: 'Биология и ЗОЖ', customPrice: null },
+        { id: 19, title: 'Можно ли отличить реальность от искусственного интеллекта', category: 'Информатика и экономика', customPrice: null },
+        { id: 20, title: 'Наркотическая зависимость в мире шоу-бизнеса', category: 'Обществознание и право', customPrice: null },
+        { id: 21, title: 'Неформальные молодёжные движения в современной России', category: 'Обществознание и право', customPrice: null },
+        { id: 22, title: 'Подростковая преступность причины и системы профилактики', category: 'Обществознание и право', customPrice: null },
+        { id: 23, title: 'Почему возникают цунами', category: 'Физика', customPrice: null },
+        { id: 24, title: 'Правовая грамотность подростков', category: 'Обществознание и право', customPrice: null },
+        { id: 25, title: 'ПРЕВЫШЕНИЕ ДОЛЖНОСТНЫХ ПОЛНОМОЧИЙ', category: 'Обществознание и право', customPrice: null },
+        { id: 26, title: 'ПРИЧИНЫ ПОЛУЧЕНИЯ ЧАСТЫХ ТРАВМ В ФУТБОЛЕ', category: 'Биология и ЗОЖ', customPrice: null },
+        { id: 27, title: 'Профилактика правонарушений среди несовершеннолетних формы работы и эффективность мер.', category: 'Обществознание и право', customPrice: null },
+        { id: 28, title: 'Равновесие твердых тел в статике', category: 'Физика', customPrice: null },
+        { id: 29, title: 'Разработка дидактических материалов для использования цифровой метеостанции', category: 'Информатика и экономика', customPrice: null },
+        { id: 30, title: 'Связь уровня тревожности с успеваемостью у старшеклассников', category: 'Обществознание и право', customPrice: null },
+        { id: 31, title: 'Современная английская литература. Гарри Поттер герой нашего времени', category: 'Гуманитарные науки и история', customPrice: null },
+        { id: 32, title: 'Создание простейшего электромагнита', category: 'Физика', customPrice: null },
+        { id: 33, title: 'Сознание человека. Мировоззрение и его ценности', category: 'Обществознание и право', customPrice: null },
+        { id: 34, title: 'Социальные конфликты между родителями и детьми подросткового возраста и способы их решения.', category: 'Обществознание и право', customPrice: null },
+        { id: 35, title: 'Стресс в современном мире среди подростков', category: 'Биология и ЗОЖ', customPrice: null },
+        { id: 36, title: 'Тема Русско-Турецкая война 1877-1878 года', category: 'Гуманитарные науки и история', customPrice: null },
+        { id: 37, title: 'феномен сна и сновидений', category: 'Биология и ЗОЖ', customPrice: null },
+        { id: 38, title: 'Физика прыжка', category: 'Физика', customPrice: null },
+        { id: 39, title: 'Финансовая грамотность старшеклассников привычки, ошибки, карманные деньги и планирование.', category: 'Информатика и экономика', customPrice: null },
+        { id: 40, title: 'Фокусы в математике', category: 'Математика', customPrice: null },
+        { id: 41, title: 'Эффективность современных источников света сравнение энергопотребления, светового потока и пульсации ламп', category: 'Физика', customPrice: null },
+        { id: 42, title: 'Явления электромагнетизма', category: 'Физика', customPrice: null },
+        { id: 43, title: 'Прикладная физика серия исследовательских экспериментов', category: 'Физика', customPrice: null },
+        { id: 44, title: 'Математическое моделирование в биологии и медицине динамика эпидемий и популяций', category: 'Математика', customPrice: null },
+        { id: 45, title: 'Общие правила перевязки', category: 'Биология и ЗОЖ', customPrice: null },
+        { id: 46, title: 'Треугольники и тригонометрия (решение треугольников: теорема косинусов и теорема синусов)', category: 'Математика', customPrice: null },
+        { id: 47, title: 'Символ, сигнал, индекс разграничение знаковых категорий и их функционирование', category: 'Гуманитарные науки и история', customPrice: null },
+        { id: 48, title: 'Здоровый сон и как он влияет на жизнь человека', category: 'Биология и ЗОЖ', customPrice: null },
+        { id: 49, title: 'Математика красивого дизайна как пропорции и симметрия влияют на восприятие', category: 'Математика', customPrice: null },
+        { id: 50, title: 'Теория вероятностей и её применение в реальной жизни', category: 'Математика', customPrice: null },
+        { id: 51, title: 'Учреждение прокуратуры в России в 1722 году замысел Петра I и первые годы деятельности', category: 'Гуманитарные науки и история', customPrice: null },
+        { id: 52, title: 'Прикладная экономика и финансы', category: 'Информатика и экономика', customPrice: null }
+      ]
+    };
+
+    const STORAGE_KEY = 'examputin_store_v2';
+    const CATEGORIES = [
+      'Все',
+      'Физика',
+      'Математика',
+      'Биология и ЗОЖ',
+      'Обществознание и право',
+      'Информатика и экономика',
+      'Гуманитарные науки и история'
+    ];
+
+    let appState = loadAppState();
+    let activeCategory = 'Все';
+    let isAdminAuthenticated = false;
+
+    // Текущий контекст оформления заказа
+    let checkoutContext = {
+      type: 'ready', // 'ready' | 'custom'
+      topicId: null,
+      title: '',
+      price: 790
+    };
+    let lastOrderClipboardText = '';
+
+    /**
+     * Загружает состояние из localStorage или использует DEFAULT_STATE
+     */
+    function loadAppState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            ...DEFAULT_STATE,
+            ...parsed,
+            topics: Array.isArray(parsed.topics) && parsed.topics.length > 0
+              ? parsed.topics
+              : DEFAULT_STATE.topics
+          };
+        }
+      } catch (e) {
+        console.warn('Не удалось прочитать localStorage, используются данные по умолчанию.', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    /**
+     * Сохраняет состояние в localStorage и обновляет весь интерфейс
+     */
+    function persistAndRefresh() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Ошибка сохранения в localStorage:', e);
+      }
+      syncUiWithState();
+    }
+
+    /**
+     * Форматирование цены с пробелом (например: 1590 -> "1 590 ₽")
+     */
+    function formatRub(num) {
+      return Number(num).toLocaleString('ru-RU') + ' ₽';
+    }
+
+    /**
+     * Возвращает актуальную цену для конкретной готовой темы
+     */
+    function getTopicPrice(topic) {
+      return topic && topic.customPrice && Number(topic.customPrice) > 0
+        ? Number(topic.customPrice)
+        : Number(appState.readyPrice);
+    }
+
+    /**
+     * Синхронизирует цены, счётчики, ссылки и каталог на странице
+     */
+    function syncUiWithState() {
+      const count = appState.topics.length;
+      const readyPriceFmt = formatRub(appState.readyPrice);
+      const customPriceFmt = formatRub(appState.customPrice);
+
+      // Обновляем тексты и цены на первом экране
+      document.getElementById('heroTopicCountLabel').textContent = `${count}+ тем`;
+      document.getElementById('tariffReadyCount').textContent = count;
+      document.getElementById('tariffReadyPriceDisplay').textContent = readyPriceFmt;
+      document.getElementById('tariffCustomPriceDisplay').textContent = customPriceFmt;
+      document.getElementById('heroCustomBtnLabel').textContent = `Оформить заказ за ${customPriceFmt}`;
+
+      // Обновляем ссылки на ТГ-канал и менеджера в шапке и футере
+      const headerChannel = document.getElementById('headerChannelLink');
+      const footerChannel = document.getElementById('footerChannelLink');
+      const headerManager = document.getElementById('headerManagerLink');
+      const footerManager = document.getElementById('footerManagerLink');
+      const stubManagerBtn = document.getElementById('stubManagerBtn');
+
+      if (headerChannel) headerChannel.href = appState.channelUrl;
+      if (footerChannel) footerChannel.href = appState.channelUrl;
+      if (headerManager) headerManager.href = appState.managerUrl;
+      if (footerManager) footerManager.href = appState.managerUrl;
+      if (stubManagerBtn) stubManagerBtn.href = appState.managerUrl;
+
+      // Обновляем счётчик тем во вкладке админки
+      const adminTabCount = document.getElementById('adminTopicsTabCount');
+      if (adminTabCount) adminTabCount.textContent = count;
+
+      renderCategoryFilters();
+      renderCatalog();
+    }
+
+    /**
+     * Рендерит кнопки категорий предметов в каталоге
+     */
+    function renderCategoryFilters() {
+      const bar = document.getElementById('categoryFilterBar');
+      if (!bar) return;
+
+      bar.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = cat === activeCategory;
+        const countInCat = cat === 'Все'
+          ? appState.topics.length
+          : appState.topics.filter((t) => t.category === cat).length;
+
+        const btnClass = isActive
+          ? 'bg-[#B5FF16] text-[#060B07] border-[#B5FF16] font-extrabold shadow-neon-sm'
+          : 'bg-[#060B07] text-[#9FB3A8] hover:text-white border-[#B5FF16]/20 hover:border-[#B5FF16]/60 font-bold';
+
+        return `
+          <button
+            type="button"
+            onclick="setCategoryFilter('${cat}')"
+            class="px-3.5 py-2 rounded-full border text-xs transition-all cursor-pointer ${btnClass}"
+          >
+            ${cat} <span class="opacity-75">(${countInCat})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCategoryFilter(category) {
+      activeCategory = category;
+      renderCategoryFilters();
+      renderCatalog();
+    }
+
+    function clearCatalogSearch() {
+      const input = document.getElementById('catalogSearchInput');
+      input.value = '';
+      renderCatalog();
+      input.focus();
+    }
+
+    function resetCatalogFilters() {
+      activeCategory = 'Все';
+      document.getElementById('catalogSearchInput').value = '';
+      renderCategoryFilters();
+      renderCatalog();
+    }
+
+    /**
+     * Экранирование HTML для безопасного вывода пользовательских строк
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /**
+     * Рендерит карточки тем в каталоге с учётом поиска и выбранной категории
+     */
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      const emptyState = document.getElementById('catalogEmptyState');
+      const counter = document.getElementById('catalogCounter');
+      const searchInput = document.getElementById('catalogSearchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+
+      const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+
+      if (clearBtn) {
+        if (query.length > 0) {
+          clearBtn.classList.remove('hidden');
+          clearBtn.classList.add('flex');
+        } else {
+          clearBtn.classList.add('hidden');
+          clearBtn.classList.remove('flex');
+        }
+      }
+
+      const filtered = appState.topics.filter((topic, idx) => {
+        const displayNum = String(idx + 1).padStart(2, '0');
+        const matchesCat = activeCategory === 'Все' || topic.category === activeCategory;
+        if (!matchesCat) return false;
+
+        if (!query) return true;
+        const cleanQuery = query.replace(/^#/, '');
+        return (
+          topic.title.toLowerCase().includes(query) ||
+          displayNum.includes(cleanQuery) ||
+          String(idx + 1) === cleanQuery
+        );
+      });
+
+      counter.textContent = `${filtered.length} из ${appState.topics.length}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map((topic) => {
+        const globalIndex = appState.topics.findIndex((t) => t.id === topic.id);
+        const numBadge = '#' + String(globalIndex + 1).padStart(2, '0');
+        const price = getTopicPrice(topic);
+        const priceFormatted = formatRub(price);
+
+        return `
+          <article class="ep-card p-5 flex flex-col justify-between gap-4">
+            <div>
+              <!-- Номер темы + бейдж предмета -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-[#B5FF16]/15 border border-[#B5FF16]/35 text-[#B5FF16] text-xs font-black tracking-wide">
+                  ${numBadge}
+                </span>
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-bold text-[#9FB3A8] truncate max-w-[200px]">
+                  ${escapeHtml(topic.category)}
+                </span>
+              </div>
+
+              <!-- Полное название темы -->
+              <h3 class="text-sm sm:text-[15px] font-extrabold text-white leading-snug mb-3">
+                ${escapeHtml(topic.title)}
+              </h3>
+            </div>
+
+            <div class="space-y-3.5 pt-3 border-t border-white/10">
+              <!-- Плашка комплектации -->
+              <div class="flex items-center gap-1.5 text-[11px] font-bold text-[#9FB3A8]">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#B5FF16] shrink-0"></span>
+                <span>Проект + Речь + Презентация + Буклет</span>
+              </div>
+
+              <!-- Точная цена и кнопка покупки -->
+              <div class="flex items-center justify-between gap-3">
+                <div class="text-xl font-black text-[#B5FF16] leading-none">
+                  ${priceFormatted}
+                </div>
+                <button
+                  type="button"
+                  onclick="openReadyCheckout(${topic.id})"
+                  class="ep-btn-lime py-2.5 px-4 text-xs uppercase tracking-wide cursor-pointer shrink-0"
+                >
+                  Купить за ${priceFormatted}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* ==================== ЛОГИКА МОДАЛЬНОГО ОКНА ПОКУПКИ И PLATEGA.IO ==================== */
+
+    /**
+     * Открывает модальное окно для покупки готовой темы (или с селектором тем, если topicId === null)
+     */
+    function openReadyCheckout(topicId) {
+      resetCheckoutToForm();
+
+      const selectWrapper = document.getElementById('checkoutTopicSelectWrapper');
+      const customWrapper = document.getElementById('checkoutCustomTopicWrapper');
+      const topicSelect = document.getElementById('checkoutTopicSelect');
+
+      customWrapper.classList.add('hidden');
+
+      if (topicId === null) {
+        // Пользователь нажал «Купить готовый проект» на первом экране — даём выбрать тему из списка
+        selectWrapper.classList.remove('hidden');
+        topicSelect.innerHTML = appState.topics.map((t, i) => {
+          const num = String(i + 1).padStart(2, '0');
+          return `<option value="${t.id}">#${num}. ${escapeHtml(t.title)} (${formatRub(getTopicPrice(t))})</option>`;
+        }).join('');
+
+        const firstTopic = appState.topics[0];
+        setReadyCheckoutTopic(firstTopic);
+      } else {
+        selectWrapper.classList.add('hidden');
+        const chosen = appState.topics.find((t) => t.id === topicId) || appState.topics[0];
+        setReadyCheckoutTopic(chosen);
+      }
+
+      showCheckoutModal();
+    }
+
+    function onCheckoutTopicSelectChange(topicIdStr) {
+      const id = Number(topicIdStr);
+      const chosen = appState.topics.find((t) => t.id === id);
+      if (chosen) {
+        setReadyCheckoutTopic(chosen);
+      }
+    }
+
+    function setReadyCheckoutTopic(topic) {
+      const idx = appState.topics.findIndex((t) => t.id === topic.id);
+      const numBadge = '#' + String(idx + 1).padStart(2, '0');
+      const price = getTopicPrice(topic);
+      const priceFmt = formatRub(price);
+
+      checkoutContext = {
+        type: 'ready',
+        topicId: topic.id,
+        title: `${numBadge}. ${topic.title}`,
+        price: price
+      };
+
+      document.getElementById('checkoutOrderTypeBadge').textContent = 'Готовый проект из базы';
+      document.getElementById('checkoutProductTitle').textContent = checkoutContext.title;
+      document.getElementById('checkoutPriceBadge').textContent = priceFmt;
+      document.getElementById('checkoutSubmitBtnLabel').textContent = `Оплатить ${priceFmt}`;
+    }
+
+    /**
+     * Открывает модальное окно для «Проект на заказ»
+     */
+    function openCustomCheckout(prefillTopic = '') {
+      resetCheckoutToForm();
+
+      document.getElementById('checkoutTopicSelectWrapper').classList.add('hidden');
+      document.getElementById('checkoutCustomTopicWrapper').classList.remove('hidden');
+
+      const customInput = document.getElementById('checkoutCustomTopicInput');
+      if (prefillTopic) {
+        customInput.value = prefillTopic;
+      }
+
+      const price = Number(appState.customPrice);
+      const priceFmt = formatRub(price);
+
+      checkoutContext = {
+        type: 'custom',
+        topicId: null,
+        title: 'Индивидуальный проект на заказ под вашу тему',
+        price: price
+      };
+
+      document.getElementById('checkoutOrderTypeBadge').textContent = 'Проект на заказ';
+      document.getElementById('checkoutProductTitle').textContent = checkoutContext.title;
+      document.getElementById('checkoutPriceBadge').textContent = priceFmt;
+      document.getElementById('checkoutSubmitBtnLabel').textContent = `Оплатить ${priceFmt}`;
+
+      showCheckoutModal();
+    }
+
+    function openCustomCheckoutFromSearch() {
+      const searchVal = document.getElementById('catalogSearchInput').value.trim();
+      openCustomCheckout(searchVal);
+    }
+
+    function showCheckoutModal() {
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function resetCheckoutToForm() {
+      document.getElementById('checkoutForm').classList.remove('hidden');
+      document.getElementById('plategaStubView').classList.add('hidden');
+      document.getElementById('emailError').classList.add('hidden');
+      document.getElementById('consentError').classList.add('hidden');
+      document.getElementById('customTopicError').classList.add('hidden');
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
+    }
+
+    /**
+     * Валидация и запуск оплаты заказа
+     */
+    async function handleCheckoutSubmit(event) {
+      event.preventDefault();
+
+      const emailInput = document.getElementById('customerEmail');
+      const tgInput = document.getElementById('customerTelegram');
+      const consentCheckbox = document.getElementById('legalConsent');
+      const customTopicInput = document.getElementById('checkoutCustomTopicInput');
+
+      const emailError = document.getElementById('emailError');
+      const consentError = document.getElementById('consentError');
+      const customTopicError = document.getElementById('customTopicError');
+
+      let hasError = false;
+      let finalProductTitle = checkoutContext.title;
+
+      // Если заказ индивидуальный — проверяем заполнение темы
+      if (checkoutContext.type === 'custom') {
+        const customTopicVal = customTopicInput.value.trim();
+        if (customTopicVal.length < 3) {
+          customTopicError.classList.remove('hidden');
+          customTopicInput.classList.add('border-red-500');
+          hasError = true;
+        } else {
+          customTopicError.classList.add('hidden');
+          customTopicInput.classList.remove('border-red-500');
+          finalProductTitle = `На заказ: «${customTopicVal}»`;
+        }
+      }
+
+      // Проверка Email
+      const emailVal = emailInput.value.trim();
+      if (!isValidEmail(emailVal)) {
+        emailError.classList.remove('hidden');
+        emailInput.classList.add('border-red-500');
+        hasError = true;
+      } else {
+        emailError.classList.add('hidden');
+        emailInput.classList.remove('border-red-500');
+      }
+
+      // Проверка чекбокса согласия
+      if (!consentCheckbox.checked) {
+        consentError.classList.remove('hidden');
+        hasError = true;
+      } else {
+        consentError.classList.add('hidden');
+      }
+
+      if (hasError) return;
+
+      const orderId = 'EP-' + Math.floor(1000 + Math.random() * 9000);
+      const orderData = {
+        orderId,
+        type: checkoutContext.type,
+        productTitle: finalProductTitle,
+        bundle: 'Проект + Речь + Презентация + Буклет',
+        amount: checkoutContext.price,
+        currency: 'RUB',
+        email: emailVal,
+        telegram: tgInput.value.trim() || 'Не указан',
+        createdAt: new Date().toISOString()
+      };
+
+      await createPlategaPayment(orderData);
+    }
+
+    /**
+     * Функция интеграции с платёжным шлюзом Platega.io (https://docs.platega.io/)
+     * В режиме заглушки (paymentMode === 'stub') отображает сообщение для модерации.
+     */
+    async function createPlategaPayment(orderData) {
+      if (appState.paymentMode !== 'live') {
+        showPlategaStub(orderData);
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/platega/create-payment', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            paymentMethod: 2,
+            paymentDetails: {
+              amount: orderData.amount,
+              currency: orderData.currency
+            },
+            description: `EXAMPUTIN (${orderData.orderId}): ${orderData.productTitle}`,
+            return: window.location.origin + '/?payment=success',
+            failedUrl: window.location.origin + '/?payment=failed',
+            payload: JSON.stringify(orderData)
+          })
+        });
+
+        const data = await response.json();
+        if (data && data.redirect) {
+          window.location.href = data.redirect;
+        } else {
+          showPlategaStub(orderData);
+        }
+      } catch (err) {
+        console.error('Ошибка Platega API:', err);
+        showPlategaStub(orderData);
+      }
+    }
+
+    function showPlategaStub(orderData) {
+      const amountFormatted = formatRub(orderData.amount);
+
+      document.getElementById('stubInlineOrderId').textContent = `№${orderData.orderId}`;
+      document.getElementById('stubInlineAmount').textContent = amountFormatted;
+
+      document.getElementById('stubOrderId').textContent = `#${orderData.orderId}`;
+      document.getElementById('stubProductTitle').textContent = orderData.productTitle;
+      document.getElementById('stubAmount').textContent = amountFormatted;
+      document.getElementById('stubEmail').textContent = orderData.email;
+
+      lastOrderClipboardText =
+        `Заказ №${orderData.orderId} (EXAMPUTIN)\n` +
+        `Товар: ${orderData.productTitle}\n` +
+        `Комплект: ${orderData.bundle}\n` +
+        `Сумма: ${amountFormatted}\n` +
+        `Email: ${orderData.email}\n` +
+        `Telegram: ${orderData.telegram}`;
+
+      document.getElementById('copyBtnText').textContent = 'Скопировать данные заказа';
+      document.getElementById('checkoutForm').classList.add('hidden');
+      document.getElementById('plategaStubView').classList.remove('hidden');
+    }
+
+    function copyOrderSummary() {
+      if (!lastOrderClipboardText) return;
+      const ta = document.createElement('textarea');
+      ta.value = lastOrderClipboardText;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        const label = document.getElementById('copyBtnText');
+        label.textContent = 'Скопировано ✓';
+        setTimeout(() => {
+          label.textContent = 'Скопировать данные заказа';
+        }, 2500);
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    /* ==================== ВСТРОЕННАЯ АДМИН-ПАНЕЛЬ ==================== */
+
+    function openAdminModal() {
+      const modal = document.getElementById('adminModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      if (isAdminAuthenticated) {
+        showAdminDashboard();
+      } else {
+        document.getElementById('adminLoginView').classList.remove('hidden');
+        document.getElementById('adminDashboardView').classList.add('hidden');
+        document.getElementById('adminLogoutBtn').classList.add('hidden');
+        document.getElementById('adminLoginError').classList.add('hidden');
+        const passInput = document.getElementById('adminPasswordInput');
+        passInput.value = '';
+        setTimeout(() => passInput.focus(), 100);
+      }
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('adminModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function handleAdminLogin(event) {
+      event.preventDefault();
+      const input = document.getElementById('adminPasswordInput');
+      if (input.value === String(appState.adminPassword)) {
+        isAdminAuthenticated = true;
+        document.getElementById('adminLoginError').classList.add('hidden');
+        showAdminDashboard();
+      } else {
+        document.getElementById('adminLoginError').classList.remove('hidden');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminAuthenticated = false;
+      closeAdminModal();
+    }
+
+    function showAdminDashboard() {
+      document.getElementById('adminLoginView').classList.add('hidden');
+      document.getElementById('adminDashboardView').classList.remove('hidden');
+      document.getElementById('adminDashboardView').classList.add('flex');
+      document.getElementById('adminLogoutBtn').classList.remove('hidden');
+
+      // Заполняем текущие настройки
+      document.getElementById('adminReadyPriceInput').value = appState.readyPrice;
+      document.getElementById('adminCustomPriceInput').value = appState.customPrice;
+      document.getElementById('adminChannelUrlInput').value = appState.channelUrl;
+      document.getElementById('adminManagerUrlInput').value = appState.managerUrl;
+      document.getElementById('adminPaymentModeSelect').value = appState.paymentMode;
+      document.getElementById('adminMerchantIdInput').value = appState.plategaMerchantId || '';
+      document.getElementById('adminSecretKeyInput').value = appState.plategaSecretKey || '';
+      togglePlategaApiFields();
+
+      switchAdminTab('settings');
+      renderAdminTopicsList();
+    }
+
+    function switchAdminTab(tabName) {
+      ['settings', 'topics', 'publish'].forEach((name) => {
+        const panel = document.getElementById(`adminTab-${name}`);
+        const btn = document.getElementById(`adminTabBtn-${name}`);
+        if (name === tabName) {
+          panel.classList.remove('hidden');
+          btn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-[#B5FF16] text-[#060B07] cursor-pointer';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-white/5 text-[#9FB3A8] hover:text-white cursor-pointer';
+        }
+      });
+    }
+
+    function togglePlategaApiFields() {
+      const mode = document.getElementById('adminPaymentModeSelect').value;
+      const box = document.getElementById('plategaCredentialsFields');
+      if (mode === 'live') {
+        box.classList.remove('hidden');
+        box.classList.add('grid');
+      } else {
+        box.classList.add('hidden');
+        box.classList.remove('grid');
+      }
+    }
+
+    function showAdminToast(message) {
+      const toast = document.getElementById('adminToast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    /**
+     * Сохраняет настройки цен, ссылок, режима оплаты и нового пароля
+     */
+    function saveAdminSettings() {
+      const readyPrice = Number(document.getElementById('adminReadyPriceInput').value);
+      const customPrice = Number(document.getElementById('adminCustomPriceInput').value);
+      const channelUrl = document.getElementById('adminChannelUrlInput').value.trim();
+      const managerUrl = document.getElementById('adminManagerUrlInput').value.trim();
+      const paymentMode = document.getElementById('adminPaymentModeSelect').value;
+      const merchantId = document.getElementById('adminMerchantIdInput').value.trim();
+      const secretKey = document.getElementById('adminSecretKeyInput').value.trim();
+      const newPass = document.getElementById('adminNewPasswordInput').value.trim();
+
+      if (readyPrice > 0) appState.readyPrice = readyPrice;
+      if (customPrice > 0) appState.customPrice = customPrice;
+      if (channelUrl) appState.channelUrl = channelUrl;
+      if (managerUrl) appState.managerUrl = managerUrl;
+      appState.paymentMode = paymentMode;
+      appState.plategaMerchantId = merchantId;
+      appState.plategaSecretKey = secretKey;
+
+      if (newPass.length >= 3) {
+        appState.adminPassword = newPass;
+        document.getElementById('adminNewPasswordInput').value = '';
+      }
+
+      persistAndRefresh();
+      renderAdminTopicsList();
+      showAdminToast('Цены и настройки сохранены!');
+    }
+
+    function toggleBulkAddBox() {
+      document.getElementById('bulkAddBox').classList.toggle('hidden');
+    }
+
+    /**
+     * Добавление одной новой темы в каталог
+     */
+    function addSingleTopic() {
+      const titleInput = document.getElementById('newTopicTitleInput');
+      const catSelect = document.getElementById('newTopicCategorySelect');
+      const priceInput = document.getElementById('newTopicCustomPriceInput');
+
+      const title = titleInput.value.trim();
+      if (!title) return;
+
+      const maxId = appState.topics.reduce((max, t) => Math.max(max, Number(t.id) || 0), 0);
+      const customPrice = Number(priceInput.value) > 0 ? Number(priceInput.value) : null;
+
+      appState.topics.push({
+        id: maxId + 1,
+        title,
+        category: catSelect.value,
+        customPrice
+      });
+
+      titleInput.value = '';
+      priceInput.value = '';
+
+      persistAndRefresh();
+      renderAdminTopicsList();
+      showAdminToast(`Тема «${title}» добавлена в каталог!`);
+    }
+
+    /**
+     * Массовое добавление тем списком (по 1 теме на строку)
+     */
+    function addBulkTopics() {
+      const textarea = document.getElementById('bulkTopicsTextarea');
+      const catSelect = document.getElementById('bulkTopicCategorySelect');
+      const lines = textarea.value
+        .split('\n')
+        .map((line) => line.replace(/^\d+[\.\)]\s*/, '').trim())
+        .filter((line) => line.length > 0);
+
+      if (lines.length === 0) return;
+
+      let maxId = appState.topics.reduce((max, t) => Math.max(max, Number(t.id) || 0), 0);
+
+      lines.forEach((line) => {
+        maxId += 1;
+        appState.topics.push({
+          id: maxId,
+          title: line,
+          category: catSelect.value,
+          customPrice: null
+        });
+      });
+
+      textarea.value = '';
+      document.getElementById('bulkAddBox').classList.add('hidden');
+
+      persistAndRefresh();
+      renderAdminTopicsList();
+      showAdminToast(`Добавлено новых тем: ${lines.length}`);
+    }
+
+    /**
+     * Рендерит список всех тем в админ-панели с возможностью редактирования и удаления
+     */
+    function renderAdminTopicsList() {
+      const container = document.getElementById('adminTopicsList');
+      if (!container) return;
+
+      const query = (document.getElementById('adminTopicSearchInput')?.value || '').trim().toLowerCase();
+      const filtered = appState.topics.filter((t, idx) => {
+        if (!query) return true;
+        return t.title.toLowerCase().includes(query) || String(idx + 1) === query.replace(/^#/, '');
+      });
+
+      const categoryOptionsHtml = (selectedCat) =>
+        CATEGORIES.filter((c) => c !== 'Все')
+          .map((c) => `<option value="${c}" ${c === selectedCat ? 'selected' : ''}>${c}</option>`)
+          .join('');
+
+      container.innerHTML = filtered.map((topic) => {
+        const idx = appState.topics.findIndex((t) => t.id === topic.id);
+        const num = String(idx + 1).padStart(2, '0');
+
+        return `
+          <div class="p-3 rounded-xl bg-[#050A07] border border-white/10 flex flex-col lg:flex-row items-stretch lg:items-center gap-2.5">
+            <span class="text-xs font-black text-[#B5FF16] shrink-0">#${num}</span>
+
+            <input
+              type="text"
+              value="${escapeHtml(topic.title)}"
+              onchange="updateTopicField(${topic.id}, 'title', this.value)"
+              class="flex-grow px-3 py-2 rounded-lg bg-[#0C160E] border border-white/10 focus:border-[#B5FF16] focus:outline-none text-white text-xs font-semibold"
+            />
+
+            <select
+              onchange="updateTopicField(${topic.id}, 'category', this.value)"
+              class="px-2.5 py-2 rounded-lg bg-[#0C160E] border border-white/10 text-[#9FB3A8] text-xs font-semibold"
+            >
+              ${categoryOptionsHtml(topic.category)}
+            </select>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <input
+                type="number"
+                value="${topic.customPrice || ''}"
+                placeholder="${appState.readyPrice} ₽"
+                onchange="updateTopicField(${topic.id}, 'customPrice', this.value)"
+                title="Индивидуальная цена (если пусто — базовая ${appState.readyPrice} ₽)"
+                class="w-24 px-2.5 py-2 rounded-lg bg-[#0C160E] border border-white/10 text-white text-xs font-bold"
+              />
+              <button
+                type="button"
+                onclick="deleteTopic(${topic.id})"
+                class="p-2 rounded-lg bg-red-500/10 hover:bg-red-500/25 text-red-400 transition-colors cursor-pointer"
+                title="Удалить тему"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateTopicField(topicId, field, rawValue) {
+      const topic = appState.topics.find((t) => t.id === topicId);
+      if (!topic) return;
+
+      if (field === 'title' && rawValue.trim()) {
+        topic.title = rawValue.trim();
+      } else if (field === 'category') {
+        topic.category = rawValue;
+      } else if (field === 'customPrice') {
+        const num = Number(rawValue);
+        topic.customPrice = num > 0 ? num : null;
+      }
+
+      persistAndRefresh();
+      showAdminToast('Изменения темы сохранены');
+    }
+
+    function deleteTopic(topicId) {
+      appState.topics = appState.topics.filter((t) => t.id !== topicId);
+      persistAndRefresh();
+      renderAdminTopicsList();
+      showAdminToast('Тема удалена из каталога');
+    }
+
+    function resetDefaultTopics() {
+      appState.topics = JSON.parse(JSON.stringify(DEFAULT_STATE.topics));
+      persistAndRefresh();
+      renderAdminTopicsList();
+      showAdminToast('Восстановлены все 52 исходные темы!');
+    }
+
+    /**
+     * Генерирует и скачивает актуальный index.html с вшитым в код новым DEFAULT_STATE,
+     * чтобы владелец мог в 1 клик обновить сайт на GitHub Pages.
+     */
+    function downloadUpdatedHtml() {
+      const docClone = document.documentElement.cloneNode(true);
+
+      // Закрываем модальные окна в экспортируемом HTML
+      const checkoutModal = docClone.querySelector('#checkoutModal');
+      const adminModal = docClone.querySelector('#adminModal');
+      if (checkoutModal) {
+        checkoutModal.classList.add('hidden');
+        checkoutModal.classList.remove('flex');
+      }
+      if (adminModal) {
+        adminModal.classList.add('hidden');
+        adminModal.classList.remove('flex');
+      }
+      docClone.querySelector('body').style.overflow = '';
+
+      // Подменяем DEFAULT_STATE в скрипте на текущее appState
+      const scriptEl = docClone.querySelector('#examputin-state-script');
+      if (scriptEl) {
+        const serializedState = JSON.stringify(appState, null, 6);
+        scriptEl.textContent = scriptEl.textContent.replace(
+          /const DEFAULT_STATE = \{[\s\S]*?\n    \};/,
+          `const DEFAULT_STATE = ${serializedState};`
+        );
+      }
+
+      const fullHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showAdminToast('Файл index.html скачан! Загрузите его на GitHub.');
+    }
+
+    // Закрытие модальных окон по клавише Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeCheckoutModal();
+        closeAdminModal();
+      }
+    });
+
+    // Первичная инициализация интерфейса при загрузке страницы
+    document.addEventListener('DOMContentLoaded', () => {
+      syncUiWithState();
+    });
+  </script>
+</body>
+</html>
