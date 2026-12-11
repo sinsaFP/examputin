@@ -657,7 +657,8 @@
         <!-- Обязательные правовые документы + вход в Админ-панель -->
         <div class="flex flex-col items-start md:items-end gap-2.5 text-xs font-semibold">
           <a
-            href="https://telegra.ph/Politika-konfidencialnosti-08-01-83"
+            id="footerPrivacyLink"
+            href="https://telegra.ph/Politika-konfidencialnosti--EXAMPUTIN-12-11"
             target="_blank"
             rel="noopener noreferrer"
             class="text-[#9FB3A8] hover:text-[#B5FF16] underline underline-offset-4 transition-colors"
@@ -665,7 +666,8 @@
             Политика конфиденциальности
           </a>
           <a
-            href="https://telegra.ph/Polzovatelskoe-soglashenie-08-01-39"
+            id="footerAgreementLink"
+            href="https://telegra.ph/Polzovatelskoe-soglashenie--EXAMPUTIN-12-11"
             target="_blank"
             rel="noopener noreferrer"
             class="text-[#9FB3A8] hover:text-[#B5FF16] underline underline-offset-4 transition-colors"
@@ -818,14 +820,16 @@
             <span class="text-xs text-[#9FB3A8] leading-relaxed">
               Я принимаю условия
               <a
-                href="https://telegra.ph/Polzovatelskoe-soglashenie-08-01-39"
+                id="checkoutAgreementLink"
+                href="https://telegra.ph/Polzovatelskoe-soglashenie--EXAMPUTIN-12-11"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="text-white hover:text-[#B5FF16] underline underline-offset-2 font-semibold"
               >Пользовательского соглашения</a>
               и согласен с
               <a
-                href="https://telegra.ph/Politika-konfidencialnosti-08-01-83"
+                id="checkoutPrivacyLink"
+                href="https://telegra.ph/Politika-konfidencialnosti--EXAMPUTIN-12-11"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="text-white hover:text-[#B5FF16] underline underline-offset-2 font-semibold"
@@ -1090,6 +1094,28 @@
                 class="w-full px-4 py-3 rounded-xl bg-[#050A07] border border-[#B5FF16]/25 text-white text-sm"
               />
             </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-[#9FB3A8] mb-1.5">
+                Ссылка на политику конфиденциальности
+              </label>
+              <input
+                type="url"
+                id="adminPrivacyUrlInput"
+                class="w-full px-4 py-3 rounded-xl bg-[#050A07] border border-[#B5FF16]/25 text-white text-sm"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-[#9FB3A8] mb-1.5">
+                Ссылка на пользовательское соглашение
+              </label>
+              <input
+                type="url"
+                id="adminAgreementUrlInput"
+                class="w-full px-4 py-3 rounded-xl bg-[#050A07] border border-[#B5FF16]/25 text-white text-sm"
+              />
+            </div>
           </div>
 
           <!-- Настройка режима работы Platega.io -->
@@ -1303,6 +1329,8 @@
       customPrice: 1590,
       channelUrl: 'https://t.me/exam_putin',
       managerUrl: 'https://t.me/examputin_project',
+      privacyUrl: 'https://telegra.ph/Politika-konfidencialnosti--EXAMPUTIN-12-11',
+      agreementUrl: 'https://telegra.ph/Polzovatelskoe-soglashenie--EXAMPUTIN-12-11',
       paymentMode: 'stub', // 'stub' | 'live'
       plategaMerchantId: '',
       plategaSecretKey: '',
@@ -1457,12 +1485,20 @@
       const headerManager = document.getElementById('headerManagerLink');
       const footerManager = document.getElementById('footerManagerLink');
       const stubManagerBtn = document.getElementById('stubManagerBtn');
+      const footerPrivacy = document.getElementById('footerPrivacyLink');
+      const footerAgreement = document.getElementById('footerAgreementLink');
+      const checkoutPrivacy = document.getElementById('checkoutPrivacyLink');
+      const checkoutAgreement = document.getElementById('checkoutAgreementLink');
 
       if (headerChannel) headerChannel.href = appState.channelUrl;
       if (footerChannel) footerChannel.href = appState.channelUrl;
       if (headerManager) headerManager.href = appState.managerUrl;
       if (footerManager) footerManager.href = appState.managerUrl;
       if (stubManagerBtn) stubManagerBtn.href = appState.managerUrl;
+      if (footerPrivacy) footerPrivacy.href = appState.privacyUrl;
+      if (footerAgreement) footerAgreement.href = appState.agreementUrl;
+      if (checkoutPrivacy) checkoutPrivacy.href = appState.privacyUrl;
+      if (checkoutAgreement) checkoutAgreement.href = appState.agreementUrl;
 
       // Обновляем счётчик тем во вкладке админки
       const adminTabCount = document.getElementById('adminTopicsTabCount');
@@ -1960,6 +1996,8 @@
       document.getElementById('adminCustomPriceInput').value = appState.customPrice;
       document.getElementById('adminChannelUrlInput').value = appState.channelUrl;
       document.getElementById('adminManagerUrlInput').value = appState.managerUrl;
+      document.getElementById('adminPrivacyUrlInput').value = appState.privacyUrl;
+      document.getElementById('adminAgreementUrlInput').value = appState.agreementUrl;
       document.getElementById('adminPaymentModeSelect').value = appState.paymentMode;
       document.getElementById('adminMerchantIdInput').value = appState.plategaMerchantId || '';
       document.getElementById('adminSecretKeyInput').value = appState.plategaSecretKey || '';
@@ -2012,6 +2050,8 @@
       const customPrice = Number(document.getElementById('adminCustomPriceInput').value);
       const channelUrl = document.getElementById('adminChannelUrlInput').value.trim();
       const managerUrl = document.getElementById('adminManagerUrlInput').value.trim();
+      const privacyUrl = document.getElementById('adminPrivacyUrlInput').value.trim();
+      const agreementUrl = document.getElementById('adminAgreementUrlInput').value.trim();
       const paymentMode = document.getElementById('adminPaymentModeSelect').value;
       const merchantId = document.getElementById('adminMerchantIdInput').value.trim();
       const secretKey = document.getElementById('adminSecretKeyInput').value.trim();
@@ -2021,6 +2061,8 @@
       if (customPrice > 0) appState.customPrice = customPrice;
       if (channelUrl) appState.channelUrl = channelUrl;
       if (managerUrl) appState.managerUrl = managerUrl;
+      if (privacyUrl) appState.privacyUrl = privacyUrl;
+      if (agreementUrl) appState.agreementUrl = agreementUrl;
       appState.paymentMode = paymentMode;
       appState.plategaMerchantId = merchantId;
       appState.plategaSecretKey = secretKey;
